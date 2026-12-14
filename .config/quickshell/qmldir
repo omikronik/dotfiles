@@ -1,4 +1,11 @@
 singleton Theme 1.0 Theme.qml
-MiniCalendar 1.0 MiniCalendar.qml
+Bar 1.0 Bar.qml
 ClickableItem 1.0 ClickableItem.qml
+SliderControl 1.0 SliderControl.qml
+MiniCalendar 1.0 MiniCalendar.qml
+CalendarPopup 1.0 CalendarPopup.qml
+BrightnessPanel 1.0 BrightnessPanel.qml
+AudioPanel 1.0 AudioPanel.qml
+PowerPanel 1.0 PowerPanel.qml
+NetworkPanel 1.0 NetworkPanel.qml
 PopupMenu 1.0 PopupMenu.qml

@@ -318,7 +318,21 @@ else
         "$CONFIG_BASE_PATH"waybar/scripts/
 
     create-symlink \
+        reload-quickshell.fish \
+        "$DOTFILES_PATH" \
+        "$CONFIG_BASE_PATH"hypr/scripts/
+
+    create-symlink \
         dunstrc \
         "$DOTFILES_CONFIG_PATH"/dunst/ \
         "$CONFIG_BASE_PATH"dunst/
+
+    for qs_file in shell.qml Bar.qml Theme.qml ClickableItem.qml SliderControl.qml \
+                   MiniCalendar.qml CalendarPopup.qml BrightnessPanel.qml AudioPanel.qml \
+                   PowerPanel.qml NetworkPanel.qml PopupMenu.qml qmldir
+        create-symlink \
+            $qs_file \
+            "$DOTFILES_CONFIG_PATH"quickshell/ \
+            "$CONFIG_BASE_PATH"quickshell/
+    end
 end

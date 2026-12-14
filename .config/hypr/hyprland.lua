@@ -43,7 +43,8 @@ local editor = "nvim"
 -- Or execute your favorite apps at launch like this:
 hl.on("hyprland.start", function()
 	hl.exec_cmd(terminal)
-	hl.exec_cmd("waybar & hyprpaper & dunst & udiskie")
+	-- hl.exec_cmd("waybar & hyprpaper & dunst & udiskie")
+	hl.exec_cmd("quickshell & hyprpaper & dunst & udiskie")
 	hl.exec_cmd("systemctl --user start hyprpolkitagent")
 	-- Keep the GTK/GNOME and KDE system colour preferences in agreement. Firefox,
 	-- Thunderbird, portals, and native toolkits consult these settings rather
@@ -209,7 +210,7 @@ hl.config({
 		follow_mouse = 1,
 
 		sensitivity = 0.2, -- -1.0 - 1.0, 0 means no modification.
-		accel_profile = "linear",
+		accel_profile = "flat",
 
 		touchpad = {
 			natural_scroll = true,
@@ -401,6 +402,13 @@ hl.window_rule({
 --     no_anim = true,
 -- })
 -- overlayLayerRule:set_enabled(false)
+
+hl.layer_rule({
+	name = "quickshell-blur",
+	match = { namespace = "quickshell" },
+	blur = true,
+	ignore_alpha = 0,
+})
 
 -- Hyprland-run windowrule
 hl.window_rule({

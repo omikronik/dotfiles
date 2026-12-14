@@ -93,7 +93,7 @@ do
 	vim.keymap.set("n", "<leader>lf", vim.lsp.buf.format, { desc = "format current buffer" })
 
 	vim.diagnostic.config({
-		update_in_insert = false,
+		update_in_insert = true,
 		severity_sort = true,
 		float = { border = "rounded", source = "if_many" },
 		underline = { severity = { min = vim.diagnostic.severity.WARN } },
@@ -171,6 +171,10 @@ do
 			end
 		end,
 	})
+
+	vim.api.nvim_create_user_command("PackUpdate", function()
+		vim.pack.update()
+	end, { desc = "Update vim.pack plugins" })
 end
 
 --@param repo string
